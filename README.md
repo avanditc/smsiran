@@ -14,6 +14,7 @@ List of supported SMS web services: (Other web services will be added over time)
 |----------------|-------------------------------|-----------------------------|
 |SMS.ir          |`sms_ir.py`                    |`SmsIR`                  |
 |Ghasedak.io     |`ghasedak.py`                  |`Ghasedak`              |
+|Faraz SMS       |`farazsms.py`                  |`FarazSMS`              |
 |Kavenegar.com   |`Not Yet`                      |`Not Yet`              |
 |etc.            |`Not Yet`                      |`Not Yet`              |
 
@@ -62,6 +63,23 @@ Verification Code is: 951234
 # Use methods inside the class like send method
 >>> sms.send({'message':'hello, world!', 'receptor' : '09xxxxxxxxx', 'linenumber': 'xxxx', 'senddate': '', 'checkid': ''})
 >>> sms.bulk1({'message':'hello, world!', 'receptor' : '09xxxxxxxxx,09xxxxxxxxx,09xxxxxxxxx', 'linenumber': 'xxxx', 'senddate': '', 'checkid': ''})
+```
+
+## Example for Faraz SMS
+
+[Faraz SMS webservice](https://farazsms.com) python package. Official REST docs: [docs.farazsms.com](https://docs.farazsms.com).
+
+Authentication uses the `Api-Key` header. Do not use username/password auth.
+
+```python
+>>> from smsiran import FarazSMS
+# Create object with your Faraz SMS API key and sender line number.
+>>> sms = FarazSMS("YOUR_API_KEY", line_number="90008361")
+# Send a simple SMS:
+>>> sms.send({'text': 'hello, world!', 'recipients': ['0912xxxxxxx']})
+# Send a pattern / OTP SMS:
+>>> sms.pattern({'code': 'pattern-code', 'attributes': {'code': '123456'}, 'recipient': '0912xxxxxxx'})
+>>> sms.otp('0912xxxxxxx', '123456', 'pattern-code')
 ```
 
 ## license
